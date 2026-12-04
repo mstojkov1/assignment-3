@@ -1,0 +1,97 @@
+function argmax(values, skip = []) {
+  let best = -1;
+  for (let i = 0; i < values.length; i++) {
+    if (skip.includes(i)) continue;
+    if (best < 0 || values[i] > values[best]) best = i;
+  }
+  return best;
+}
+
+export function totalBallots(profile) {
+  return profile.ballots.reduce((s, b) => s + b.n, 0);
+}
+
+export function firstChoices(profile) {
+  const t = new Array(profile.candidates.length).fill(0);
+  for (const b of profile.ballots) if (b.r.length) t[b.r[0]] += b.n;
+  return t;
+}
+
+export function pairwise(profile) {
+  const m = profile.candidates.length;
+  const pw = Array.from({ length: m }, () => new Array(m).fill(0));
+  for (const { r, n } of profile.ballots) {
+    const pos = new Array(m).fill(Infinity);
+    r.forEach((c, i) => { pos[c] = i; });
+    for (let i = 0; i < m; i++) {
+      for (let j = 0; j < m; j++) if (i !== j && pos[i] < pos[j]) pw[i][j] += n;
+    }
+  }
+  return pw;
+}
+
+export function plurality(profile) {
+  const tally = firstChoices(profile);
+  return { tally, winner: argmax(tally) };
+}
+
+export function topTwoRunoff(profile) {
+  const first = firstChoices(profile);
+  const a = argmax(first);
+  const b = argmax(first, [a]);
+  const pw = pairwise(profile);
+  return { finalists: [a, b], tally: [pw[a][b], pw[b][a]], winner: pw[a][b] >= pw[b][a] ? a : b };
+}
+
+export function instantRunoff(profile) {
+  const m = profile.candidates.length;
+  let alive = Array.from({ length: m }, (_, i) => i);
+  const rounds = [];
+  while (true) {
+    const tally = new Array(m).fill(0);
+    let exhausted = 0;
+    for (const { r, n } of profile.ballots) {
+      const top = r.find(c => alive.includes(c));
+      if (top === undefined) exhausted += n; else tally[top] += n;
+    }
+    const active = tally.reduce((s, x) => s + x, 0);
+    const leader = alive.reduce((best, c) => (tally[c] > tally[best] ? c : best), alive[0]);
+    if (tally[leader] * 2 > active || alive.length === 1) {
+      rounds.push({ tally, alive: alive.slice(), exhausted, eliminated: null });
+      return { rounds, winner: leader };
+    }
+    const last = alive.reduce((worst, c) => (tally[c] < tally[worst] ? c : worst), alive[0]);
+    rounds.push({ tally, alive: alive.slice(), exhausted, eliminated: last });
+    alive = alive.filter(c => c !== last);
+  }
+}
+
+export function borda(profile) {
+  const m = profile.candidates.length;
+  const points = new Array(m).fill(0);
+  for (const { r, n } of profile.ballots) r.forEach((c, i) => { points[c] += n * (m - 1 - i); });
+  return { points, winner: argmax(points) };
+}
+
+export function condorcet(profile) {
+  const m = profile.candidates.length;
+  const pw = pairwise(profile);
+  let winner = -1;
+  for (let i = 0; i < m; i++) {
+    let beatsAll = true;
+    for (let j = 0; j < m; j++) if (j !== i && !(pw[i][j] > pw[j][i])) beatsAll = false;
+    if (beatsAll) winner = i;
+  }
+  return { pairwise: pw, winner };
+}
+
+export function evaluateAll(profile) {
+  return {
+    total: totalBallots(profile),
+    plurality: plurality(profile),
+    runoff: topTwoRunoff(profile),
+    irv: instantRunoff(profile),
+    borda: borda(profile),
+    condorcet: condorcet(profile),
+  };
+}
