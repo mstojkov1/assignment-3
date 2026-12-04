@@ -1,3 +1,6 @@
+// Voting rules over a ballot profile.
+// A profile is { candidates, ballots: [{ r: [candidate indexes, best first], n: count }] }.
+// Each distinct ranking is stored once with its count, so ~189k ballots fit in 64 rows.
 function argmax(values, skip = []) {
   let best = -1;
   for (let i = 0; i < values.length; i++) {

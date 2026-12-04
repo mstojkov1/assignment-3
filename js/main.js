@@ -25,6 +25,8 @@ async function main() {
     const full = await load();
     const withdrawn = new Set();
 
+    // Every chart is redrawn from the same newly filtered profile, which keeps the views linked:
+    // changing the what-if checkboxes recounts all the ballots and updates all four vis.
     function render() {
       const profile = withdraw(full, withdrawn);
       const results = evaluateAll(profile);

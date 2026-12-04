@@ -61,6 +61,7 @@ export function drawIrv(el, profile, results) {
     return r.index >= 0 ? round.tally[r.index] : round.exhausted;
   }
 
+// Compares two consecutive rounds to show where the now eliminated candidate's ballots were reallocated.
   function transferText(round, nextRound) {
     const gone = cands[round.eliminated];
     const gains = rows
