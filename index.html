@@ -3,27 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TODO Project Title</title>
+  <title>Same Ballots, Different Winners</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="top">
-    <h1 id="title">TODO Project Title</h1>
-    <p class="dek" id="dek">TODO: one sentence on what this helps a reader understand.</p>
+    <h1 id="title">Same Ballots, Different Winners</h1>
+    <p class="dek" id="dek">189,114 real ranked ballots from Alaska's 2022 special election for U.S. House, counted five different ways.</p>
   </header>
 
   <main>
     <p id="status" class="status" role="status">Loading ballots…</p>
 
+    <div id="whatif" class="whatif"></div>
+
     <section class="scene" id="scene-overview" aria-labelledby="h-overview">
-      <h2 id="h-overview">TODO scene heading</h2>
-      <p>TODO: short annotation.</p>
+      <h2 id="h-overview">1. Counting only first choices</h2>
+      <p>Alaska voters could rank up to four candidates. If we only look at each voter's top pick, nobody reaches a majority.</p>
       <div class="figure" id="fig-overview"></div>
     </section>
 
+    <section class="scene" id="scene-irv" aria-labelledby="h-irv">
+      <h2 id="h-irv">2. Using the rankings: instant runoff</h2>
+      <p>Alaska's actual rule. Step through the rounds to see where an eliminated candidate's ballots go.</p>
+      <div class="figure" id="fig-irv"></div>
+    </section>
+
+    <section class="scene" id="scene-h2h" aria-labelledby="h-h2h">
+      <h2 id="h-h2h">3. Every head-to-head matchup</h2>
+      <p>Each cell shows the share of voters, among those who ranked either candidate, who put the row candidate above the column candidate. Green means the row candidate wins that matchup.</p>
+      <div class="figure" id="fig-h2h"></div>
+    </section>
+
     <section class="scene" id="scene-rules" aria-labelledby="h-rules">
-      <h2 id="h-rules">TODO scene heading</h2>
-      <p>TODO: short annotation.</p>
+      <h2 id="h-rules">4. Five rules, one set of ballots</h2>
+      <p>Pick a rule to see how it scores each candidate. The cards show who wins under every rule.</p>
       <div class="figure" id="fig-rules"></div>
     </section>
   </main>
@@ -31,7 +45,7 @@
   <footer class="sources">
     <h2>Sources and acknowledgements</h2>
     <ul>
-      <li>Data: TODO publisher, URL, date retrieved.</li>
+      <li>Data: Alaska Division of Elections, 2022 Special General Election cast vote record (Dominion Democracy Suite export), <a href="https://www.elections.alaska.gov/election-results/e/?id=22sspg">elections.alaska.gov</a>, retrieved 2026-12-04. Cleaning steps are documented in <a href="data/README.md">data/README.md</a>.</li>
       <li>Inspiration: TODO list every visualization that influenced the design.</li>
       <li>Libraries: <a href="https://d3js.org/">D3.js</a> (ISC license).</li>
     </ul>

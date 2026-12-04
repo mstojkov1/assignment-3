@@ -1,4 +1,10 @@
 import { evaluateAll } from './voting.js';
+import { withdraw } from './profile.js';
+import { drawWhatIf } from './whatif.js';
+import { drawFirstChoice } from './charts/firstChoice.js';
+import { drawIrv } from './charts/irv.js';
+import { drawHeadToHead } from './charts/headToHead.js';
+import { drawRules } from './charts/rules.js';
 
 const DATA_URL = 'data/processed/ballots.json';
 const statusEl = document.getElementById('status');
@@ -16,11 +22,21 @@ function setStatus(message) {
 
 async function main() {
   try {
-    const profile = await load();
-    const results = evaluateAll(profile);
-    setStatus('');
+    const full = await load();
+    const withdrawn = new Set();
 
-    console.log(profile.contest, results);
+    function render() {
+      const profile = withdraw(full, withdrawn);
+      const results = evaluateAll(profile);
+      drawWhatIf(document.getElementById('whatif'), full.candidates, withdrawn, render);
+      drawFirstChoice(document.getElementById('fig-overview'), profile, results);
+      drawIrv(document.getElementById('fig-irv'), profile, results);
+      drawHeadToHead(document.getElementById('fig-h2h'), profile, results);
+      drawRules(document.getElementById('fig-rules'), profile, results);
+    }
+
+    setStatus('');
+    render();
   } catch (err) {
     setStatus(`${err.message} Run scripts/prepare_data.py first, and serve this folder over http (see README).`);
   }
