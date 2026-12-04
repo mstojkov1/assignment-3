@@ -11,12 +11,15 @@ export function totalBallots(profile) {
   return profile.ballots.reduce((s, b) => s + b.n, 0);
 }
 
+// Number of ballots that rank a candidate first
 export function firstChoices(profile) {
   const t = new Array(profile.candidates.length).fill(0);
   for (const b of profile.ballots) if (b.r.length) t[b.r[0]] += b.n;
   return t;
 }
 
+// pw[i][j] is number of ballots that rank candidate "i" above candidate "j"
+// a candidate who is ranked beats an unranked one. 
 export function pairwise(profile) {
   const m = profile.candidates.length;
   const pw = Array.from({ length: m }, () => new Array(m).fill(0));
@@ -30,11 +33,13 @@ export function pairwise(profile) {
   return pw;
 }
 
+// Most first selection votes win, even if they dont have a majority.
 export function plurality(profile) {
   const tally = firstChoices(profile);
   return { tally, winner: argmax(tally) };
 }
 
+// picks the most voted two candidates and they move to a head to head race
 export function topTwoRunoff(profile) {
   const first = firstChoices(profile);
   const a = argmax(first);
@@ -43,6 +48,8 @@ export function topTwoRunoff(profile) {
   return { finalists: [a, b], tally: [pw[a][b], pw[b][a]], winner: pw[a][b] >= pw[b][a] ? a : b };
 }
 
+// if someone has over half the counted ballots they win. 
+// If they dont then drop the bottom candidate and repeat
 export function instantRunoff(profile) {
   const m = profile.candidates.length;
   let alive = Array.from({ length: m }, (_, i) => i);
@@ -66,6 +73,7 @@ export function instantRunoff(profile) {
   }
 }
 
+// candidate earns (m - 1 - pos) points per ballot.
 export function borda(profile) {
   const m = profile.candidates.length;
   const points = new Array(m).fill(0);
@@ -73,6 +81,7 @@ export function borda(profile) {
   return { points, winner: argmax(points) };
 }
 
+// the candidate who defeats every other candidate head to head. 
 export function condorcet(profile) {
   const m = profile.candidates.length;
   const pw = pairwise(profile);
