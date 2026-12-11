@@ -15,7 +15,7 @@ export function drawHeadToHead(el, profile, results) {
     const H = top + n * ch + 20;
     const svg = makeSvg(el, W, H, 'Matrix of head-to-head matchups between candidates');
 
-  // Share of voters preferring i to j. Ballots that rank neither candidate are left out.
+  // Share of voters preferring cand i to cand j. Ballots that rank neither candidate are left out.
     const share = (i, j) => pw[i][j] / (pw[i][j] + pw[j][i]);
     const color = d3.scaleDiverging(t => d3.interpolatePRGn(t)).domain([0.3, 0.5, 0.7]).clamp(true);
 
