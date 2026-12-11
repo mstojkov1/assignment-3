@@ -19,7 +19,7 @@ The point was to show what ranked-choice voting does and does not change.
 
 in a bash terminal:
 
-    python3 -m http.server 8000 (then open http://localhost:8000)
+    py -m http.server 8000 (then open http://localhost:8000)
 
     No install is needed since D3 is loaded from a cdn.
 
@@ -32,7 +32,7 @@ the raw export was over githubs max filesize limit so it is not included in the 
 
     2. Put "CvrExport.json" and "CandidateManifest.json" in "data/raw".
 
-    3. run in bash "python3 scripts/prepare_data.py" from repo root
+    3. run in bash "py scripts/prepare_data.py" from repo root
 
 ## Testing the voting rules
 
