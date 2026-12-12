@@ -1,4 +1,4 @@
-# Title: Same Ballots, DIfferent Winners
+# Title: Real-world implications of different selection systems in voting
 
 An interactive explainer built from 189,114 real ranked-choice ballot in Alaska's 2022 special election for the U.S. House. The same ballots are counted in 5 different ways: plurality, top-two runoff, instant runoff, Borda count, and head-to-head Condorcet. The winner changes depending on which rule is used. 
 
