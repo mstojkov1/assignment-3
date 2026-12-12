@@ -1,4 +1,4 @@
-// Scene 3: matrix of head-to-head matchups. Green cells are matchups the row candidate wins.
+// Scene 3: matrix of head-to-head matchups. Blue cells are matchups the row candidate wins.
 import { colorOf, shortName, fmt, pct, makeSvg, showTip, hideTip } from '../ui.js';
 
 export function drawHeadToHead(el, profile, results) {
@@ -17,7 +17,7 @@ export function drawHeadToHead(el, profile, results) {
 
   // Share of voters preferring cand i to cand j. Ballots that rank neither candidate are left out.
     const share = (i, j) => pw[i][j] / (pw[i][j] + pw[j][i]);
-    const color = d3.scaleDiverging(t => d3.interpolatePRGn(t)).domain([0.3, 0.5, 0.7]).clamp(true);
+    const color = d3.scaleDiverging(t => d3.interpolateRdBu(t)).domain([0.3, 0.5, 0.7]).clamp(true);
 
     svg.selectAll('text.col').data(cands).join('text')
         .attr('class', 'col')

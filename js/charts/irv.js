@@ -24,7 +24,9 @@ export function drawIrv(el, profile, results) {
   const svg = makeSvg(el, W, H, 'Round by round instant-runoff count');
   const note = root.append('p').attr('class', 'note').attr('aria-live', 'polite');
 
-  const x = d3.scaleLinear().domain([0, total * 0.55]).range([m.left, W - m.right]);
+  // Wide enough for the biggest bar in any round (what-if recounts can push a candidate past 55%).
+  const biggest = d3.max(rounds, round => Math.max(d3.max(round.tally), round.exhausted));
+  const x = d3.scaleLinear().domain([0, Math.max(total * 0.55, biggest)]).range([m.left, W - m.right]);
   const y = d3.scaleBand().domain(rows.map(r => r.key)).range([m.top, H - m.bottom]).padding(0.25);
 
   const line = svg.append('line').attr('class', 'ref').attr('y1', m.top - 6).attr('y2', H - m.bottom);
